@@ -206,7 +206,7 @@ export default function Product() {
                       price: 834,
                       image: ImgProduct,
                       quantity: quantity,
-                    });
+                    }); 
 
                     setQuantity(1); // reset to 1, not 0 (important UX)
                   }}

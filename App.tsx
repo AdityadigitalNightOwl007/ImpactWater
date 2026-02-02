@@ -13,6 +13,10 @@ import Cart from "./components/Cart";
 import Checkout from "./components/Checkout";
 import ScrollToTop from "./components/ScrollToTop";
 import About from "./components/About";
+import Contact from "./components/Contach";
+import Login from "./components/Login";
+import Register from "./components/Register";
+import Profile from "./components/Profile";
 
 const App = () => {
   return (
@@ -22,10 +26,14 @@ const App = () => {
         <Routes>
           <Route element={<MainLayout />}>
             <Route path="/" element={<Home />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/profile" element={<Profile />} />
             <Route path="/store" element={<Store />} />
             <Route path="/product" element={<Product />} />
              <Route path="/cart" element={<Cart />} />
              <Route path="/checkout" element={<Checkout />} />
+             <Route path="/contact" element={<Contact />} />
              <Route path="/about" element={<About />} />
           </Route>
         </Routes>

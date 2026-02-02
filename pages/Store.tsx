@@ -175,19 +175,7 @@ const Store = () => {
   return (
     <div
       className="min-h-screen relative"
-    >
-            {/* Header */}
-        <div className="flex justify-between items-center mb-8 px-12 pt-2">
-          <div>
-            <h1 className="text-4xl font-bold tracking-wider">IMPACT.</h1>
-            <p className="text-sm">WATER</p>
-          </div>
-          <button>
-            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-        </div>
+    > 
 
       <div className="relative z-10">
         {/* Animated Scroll Section */}
