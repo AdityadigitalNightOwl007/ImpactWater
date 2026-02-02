@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { useScroll } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
@@ -7,11 +6,17 @@ import * as THREE from 'three';
 
 interface OverlayProps {
   onAddToCart: () => void;
-  selectedSize: 'S' | 'M' | 'L';
-  setSelectedSize: (size: 'S' | 'M' | 'L') => void;
+  selectedPack: number;
+  setSelectedPack: (pack: number) => void;
+   onGoStore: () => void;
 }
 
-const Overlay: React.FC<OverlayProps> = ({ onAddToCart, selectedSize, setSelectedSize }) => {
+const Overlay: React.FC<OverlayProps> = ({ 
+  onAddToCart,
+  selectedPack,
+  setSelectedPack,
+   onGoStore
+}) => {
   const scroll = useScroll();
   const [opacity, setOpacity] = React.useState({ s1: 0, s2: 0, s3: 0, s4: 0, shop: 0 });
 
@@ -26,8 +31,7 @@ const Overlay: React.FC<OverlayProps> = ({ onAddToCart, selectedSize, setSelecte
     });
   });
 
-  const priceMap = { S: '₹20.00', M: '₹40.00', L: '₹60.00' };
-  const mlMap = { S: '500ml', M: '750ml', L: '1000ml' };
+  const packOptions = [6, 12, 18, 24];
 
   return (
     <div className="w-screen select-none">
@@ -82,30 +86,35 @@ const Overlay: React.FC<OverlayProps> = ({ onAddToCart, selectedSize, setSelecte
                 </div>
                 <h2 className="text-4xl md:text-5xl font-black mb-4 uppercase tracking-tighter">Impact Water Carton</h2>
                 <p className="text-white/60 font-light mb-8 leading-relaxed max-w-md">
-                    Impact Water is a premium sustainable carton brand committed to reducing plastic waste through paper-based packaging. 100% Recyclable. BPA Free.
+                    Impact Water is a premium sustainable carton brand committed to reducing plastic waste through paper-based packaging. 100% Recyclable. BPA Free. Available in convenient 500ml cartons in packs of 6, 12, 18, or 24.
                 </p>
                 
-                <div className="flex gap-4 mb-8">
-                    {(['S', 'M', 'L'] as const).map(size => (
-                        <button 
-                            key={size}
-                            onClick={() => setSelectedSize(size)}
-                            className={`px-6 h-12 rounded-full border flex items-center justify-center text-xs font-bold tracking-widest transition-all ${
-                                selectedSize === size 
-                                ? 'bg-white text-black border-white' 
-                                : 'bg-transparent text-white border-white/20 hover:border-white/50'
-                            }`}
-                        >
-                            {mlMap[size]}
-                        </button>
-                    ))}
+                {/* Pack Size Selection */}
+                <div className="mb-8">
+                  <h3 className="text-sm font-bold tracking-widest uppercase opacity-70 mb-3">Select Pack Size</h3>
+                  <div className="flex flex-wrap gap-3">
+                      {packOptions.map(pack => (
+                          <button 
+                              key={pack}
+                              onClick={() => setSelectedPack(pack)}
+                              className={`px-6 py-4 rounded-full border flex items-center justify-center text-sm font-bold tracking-widest transition-all ${
+                                  selectedPack === pack 
+                                  ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400' 
+                                  : 'bg-transparent text-white border-white/20 hover:border-white/50'
+                              }`}
+                          >
+                              {pack} Carton Pack
+                          </button>
+                      ))}
+                  </div>
+                  <p className="text-xs opacity-50 mt-3">Each carton contains 500ml of pure, mineral-enriched water</p>
                 </div>
                 
-                <div className="flex items-center gap-6">
-                    <span className="text-3xl font-light">{priceMap[selectedSize]}</span>
+                {/* Add to Cart Button */}
+                <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-6">
                     <button 
-                        onClick={onAddToCart}
-                        className="flex-1 bg-cyan-500 text-black py-4 px-8 rounded-full font-black uppercase tracking-widest text-xs flex items-center justify-center gap-3 hover:bg-white transition-all transform hover:scale-105"
+                        onClick={onGoStore}
+                        className="w-full bg-cyan-500 text-black py-4 px-8 rounded-full font-black uppercase tracking-widest text-xs flex items-center justify-center gap-3 hover:bg-white transition-all transform hover:scale-105"
                     >
                         <ShoppingBag size={18} />
                         Get Your Carton
@@ -118,6 +127,7 @@ const Overlay: React.FC<OverlayProps> = ({ onAddToCart, selectedSize, setSelecte
                 <div className="flex items-center gap-4"><Leaf size={20} className="text-green-400"/> FSC Certified Material</div>
                 <div className="flex items-center gap-4"><ShieldCheck size={20} className="text-blue-400"/> Pure Added Minerals</div>
                 <div className="flex items-center gap-4"><Zap size={20} className="text-yellow-400"/> Lower Carbon Footprint</div>
+                <div className="flex items-center gap-4"><CheckCircle2 size={20} className="text-purple-400"/> Convenient Pack Sizes</div>
             </div>
         </div>
       </section>
