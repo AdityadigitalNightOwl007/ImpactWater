@@ -12,6 +12,7 @@ import Product from "./pages/Product";
 import Cart from "./components/Cart";
 import Checkout from "./components/Checkout";
 import ScrollToTop from "./components/ScrollToTop";
+import About from "./components/About";
 
 const App = () => {
   return (
@@ -25,6 +26,7 @@ const App = () => {
             <Route path="/product" element={<Product />} />
              <Route path="/cart" element={<Cart />} />
              <Route path="/checkout" element={<Checkout />} />
+             <Route path="/about" element={<About />} />
           </Route>
         </Routes>
       </Router>

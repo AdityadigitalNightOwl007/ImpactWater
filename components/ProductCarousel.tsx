@@ -89,7 +89,7 @@ export const ProductCarousel = ({ products, autoScroll = true }) => {
         </button>
 
         {/* Carousel Content */}
-        <div className="overflow-hidden rounded-xl">
+        <div className="rounded-xl overflow-x-hidden">
           <div
             className={`flex ${isTransitioning ? 'transition-transform duration-500 ease-out' : ''}`}
             style={{ 
@@ -117,7 +117,7 @@ export const ProductCarousel = ({ products, autoScroll = true }) => {
                     <img
                       src={product.image}
                       alt={product.title}
-                      className="relative z-10 max-w-full max-h-full object-contain transform group-hover:scale-110 transition-transform duration-500"
+                      className="relative z-10 max-w-full max-h-full object-contain transform group-hover:scale-125 transition-transform duration-500"
                     />
                     
                     {/* Stock Badge */}

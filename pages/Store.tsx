@@ -32,6 +32,7 @@ const Store = () => {
   const [currentStage, setCurrentStage] = useState(0);
   const [animationComplete, setAnimationComplete] = useState(false);
   const containerRef = useRef(null);
+  const navigate = useNavigate();
 
   const productImages = [Img1, Img2, Img3, Img4, Img5, Img6, Img7, Img8, Img9, Img10];
 
@@ -50,23 +51,7 @@ const Store = () => {
 
   };
 
-
-  const getImageContainerStyle = () => {
-    const end = 0.2;
-    const progress = Math.min(scrollProgress / end, 1);
-
-    return {
-      width: progress === 1 ? "100%" : "50%",
-      marginLeft: progress === 1 ? "0%" : "50%",
-      transition: "width 0.3s ease, margin-left 0.3s ease",
-    };
-  };
-
   const isIntroGone = scrollProgress > 0.22;
-
-
-
-
 
   const featuredProducts = [
     { title: 'Pack of 12', price: '₹834.00', image: ImgProduct },
@@ -191,7 +176,18 @@ const Store = () => {
     <div
       className="min-h-screen relative"
     >
-      {/* Background Image with Overlay */}
+            {/* Header */}
+        <div className="flex justify-between items-center mb-8 px-12 pt-2">
+          <div>
+            <h1 className="text-4xl font-bold tracking-wider">IMPACT.</h1>
+            <p className="text-sm">WATER</p>
+          </div>
+          <button>
+            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
 
       <div className="relative z-10">
         {/* Animated Scroll Section */}
@@ -499,7 +495,7 @@ const Store = () => {
                   </div>
                   {/* Featured Products Section with Carousel */}
                   <div className="mt-12">
-                    <h3 className="text-3xl font-bold mb-6">Featured Products</h3>
+                    <h3 className="text-3xl font-bold mb-6"style={{ color: colors.deepSeaBlue }}>Featured Products</h3>
                     <ProductCarousel products={featuredProducts} />
                   </div>
                 </div>
@@ -542,6 +538,7 @@ const Store = () => {
                       }}
                       onMouseEnter={(e) => e.target.style.backgroundColor = colors.skyBlue + '10'}
                       onMouseLeave={(e) => e.target.style.backgroundColor = 'white'}
+                      onClick={() => navigate("/about")}
                     >
                       Learn More
                     </button>
