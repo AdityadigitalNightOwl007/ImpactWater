@@ -130,11 +130,10 @@ export default function Product() {
                   <div
                     key={index}
                     onClick={() => setSelectedImage(image)}
-                    className={`w-16 h-16 bg-gray-100 rounded border-2 cursor-pointer transition-all flex items-center justify-center ${
-                      selectedImage === image
+                    className={`w-16 h-16 bg-gray-100 rounded border-2 cursor-pointer transition-all flex items-center justify-center ${selectedImage === image
                         ? 'border-blue-500 shadow-lg scale-105'
                         : 'border-gray-200 hover:border-blue-400'
-                    }`}
+                      }`}
                   >
                     <img
                       src={image}
@@ -200,15 +199,18 @@ export default function Product() {
                 <button
                   className="flex-1 text-white font-semibold py-3 px-6 rounded"
                   style={{ backgroundColor: colors.brightBlue }}
-                  onClick={() =>
+                  onClick={() => {
                     addToCart({
                       id: "impact-water-pack-12",
                       title: "Impact Water – Pack of 12",
                       price: 834,
                       image: ImgProduct,
                       quantity: quantity,
-                    })
-                  }
+                    });
+
+                    setQuantity(1); // reset to 1, not 0 (important UX)
+                  }}
+
                 >
                   ADD TO CART
                 </button>
@@ -268,22 +270,20 @@ export default function Product() {
             <div className="flex border-b">
               <button
                 onClick={() => setActiveTab('description')}
-                className={`px-6 py-4 font-semibold transition-colors ${
-                  activeTab === 'description'
+                className={`px-6 py-4 font-semibold transition-colors ${activeTab === 'description'
                     ? 'text-gray-900 border-b-2 bg-white'
                     : 'text-gray-500 hover:text-gray-900'
-                }`}
+                  }`}
                 style={{ borderColor: activeTab === 'description' ? colors.deepSeaBlue : 'transparent' }}
               >
                 DESCRIPTION
               </button>
               <button
                 onClick={() => setActiveTab('reviews')}
-                className={`px-6 py-4 font-semibold transition-colors ${
-                  activeTab === 'reviews'
+                className={`px-6 py-4 font-semibold transition-colors ${activeTab === 'reviews'
                     ? 'text-gray-900 border-b-2 bg-white'
                     : 'text-gray-500 hover:text-gray-900'
-                }`}
+                  }`}
                 style={{ borderColor: activeTab === 'reviews' ? colors.deepSeaBlue : 'transparent' }}
               >
                 REVIEWS (0)
